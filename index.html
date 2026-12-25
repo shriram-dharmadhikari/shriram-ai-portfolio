@@ -4,186 +4,771 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shriram Dharmadhikari - AI Engineer, Agentic AI and Backend Engineering Portfolio">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Shriram Dharmadhikari — AI Engineer focused on agentic AI, intelligent systems and forward deployed engineering.">
   <title>Shriram Dharmadhikari | AI Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --bg: #080b14;
+      --surface: #101522;
+      --surface2: #141c2c;
+      --text: #f1f4fb;
+      --muted: #929caf;
+      --blue: #7c9dff;
+      --cyan: #75e0e5;
+      --line: rgba(255,255,255,.09);
+      --mono: "DM Mono", monospace;
+      --font: "Manrope", sans-serif;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     html { scroll-behavior: smooth; }
+
     body {
-      background: #090d18;
-      color: #eef2ff;
-      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 80% 5%, rgba(65,91,180,.15), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       line-height: 1.7;
+      overflow-x: hidden;
     }
+
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1050px, 90%); margin: auto; }
+
+    .container { width: min(1120px, 88%); margin: auto; }
+
+    .mono {
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    /* Navigation */
     nav {
-      display: flex; justify-content: space-between;
-      align-items: center; padding: 24px 0;
-      border-bottom: 1px solid #202a40;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 5;
     }
-    .logo { font-size: 21px; font-weight: 800; color: #8daaff; }
-    nav a { color: #b8c2d9; margin-left: 20px; font-size: 14px; }
-    .hero { padding: 105px 0 90px; }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.8px;
+    }
+
+    .brand span { color: var(--blue); }
+
+    .nav-links { display: flex; gap: 30px; align-items: center; }
+
+    .nav-links a {
+      font-size: 12px;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: white; }
+
+    .nav-contact {
+      border: 1px solid rgba(124,157,255,.45);
+      padding: 9px 16px;
+      border-radius: 4px;
+      color: var(--text) !important;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 690px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 50px;
+      padding: 90px 0 110px;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      color: #c5cedd;
+      font-size: 11px;
+      margin-bottom: 30px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #72dfb0;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #72dfb0;
+    }
+
+    h1 {
+      font-size: clamp(43px, 6.2vw, 76px);
+      line-height: 1.12;
+      letter-spacing: -4px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #8ba8ff, #80e1e5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 530px;
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 21px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .button-primary {
+      color: #080b14;
+      background: linear-gradient(100deg, #9ab0ff, #83dfe5);
+    }
+
+    .button-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px #779dff30; }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .button-secondary:hover { border-color: var(--blue); }
+
+    /* Abstract visual */
+    .visual {
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .visual::before {
+      content: "";
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border-radius: 50%;
+      background: #526fff;
+      filter: blur(100px);
+      opacity: .18;
+      z-index: -1;
+    }
+
+    .orbit {
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgba(139,168,255,.24);
+      border-radius: 50%;
+      position: absolute;
+      animation: rotate 24s linear infinite;
+    }
+
+    .orbit.two {
+      width: 230px;
+      height: 230px;
+      border-color: rgba(117,224,229,.3);
+      animation-direction: reverse;
+      animation-duration: 17s;
+    }
+
+    .orbit.three {
+      width: 370px;
+      height: 370px;
+      border-style: dashed;
+      border-color: rgba(255,255,255,.12);
+      animation-duration: 45s;
+    }
+
+    .orbit::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--cyan);
+      box-shadow: 0 0 20px var(--cyan);
+      border-radius: 50%;
+      position: absolute;
+      top: 45px;
+      left: 40px;
+    }
+
+    .core {
+      width: 115px;
+      height: 115px;
+      display: grid;
+      place-items: center;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #19284b, #111a2d);
+      border: 1px solid rgba(146,177,255,.5);
+      box-shadow: 0 0 70px rgba(95,125,255,.25), inset 0 0 30px rgba(124,157,255,.1);
+      transform: rotate(-8deg);
+    }
+
+    .core span {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -4px;
+      background: linear-gradient(130deg, white, #82cbdc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .visual-label {
+      position: absolute;
+      bottom: 5px;
+      font: 10px var(--mono);
+      letter-spacing: 2px;
+      color: #75839e;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    /* Shared sections */
+    section { padding: 105px 0; border-top: 1px solid var(--line); }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 25px;
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      letter-spacing: -1.8px;
+      margin-top: 12px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 390px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .about-copy strong { color: var(--text); font-weight: 600; }
+
+    .focus-panel {
+      padding: 30px;
+      background: linear-gradient(145deg, #121a2b, #0c111d);
+      border: 1px solid var(--line);
+    }
+
+    .focus-panel h3 { font-size: 16px; margin-bottom: 22px; }
+
+    .focus-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      align-items: center;
+    }
+
+    .focus-number { color: var(--cyan); font: 11px var(--mono); }
+    .focus-item span:last-child { font-size: 13px; color: #c9d1df; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 25px;
+      transition: .25s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(124,157,255,.5);
+      transform: translateY(-4px);
+    }
+
+    .skill-card .symbol { color: var(--cyan); font-size: 22px; margin-bottom: 18px; }
+    .skill-card h3 { font-size: 15px; margin-bottom: 10px; }
+    .skill-card p { color: var(--muted); font-size: 12px; line-height: 1.9; }
+
+    /* Projects */
+    .project-list { display: grid; gap: 18px; }
+
+    .project {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 40px;
+      padding: 34px;
+      background: linear-gradient(120deg, #121a29, #0c111b);
+      border: 1px solid var(--line);
+      transition: border-color .25s;
+    }
+
+    .project:hover { border-color: rgba(124,157,255,.5); }
+
+    .project-visual {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(101,130,255,.22), transparent 55%),
+        #0b1120;
+      border: 1px solid rgba(255,255,255,.06);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-visual::before,
+    .project-visual::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border: 1px solid rgba(124,157,255,.35);
+      border-radius: 50%;
+    }
+
+    .project-visual::after {
+      width: 115px;
+      height: 115px;
+      border-color: rgba(117,224,229,.4);
+    }
+
+    .project-visual span {
+      font-size: 38px;
+      font-weight: 800;
+      color: #dce5ff;
+      z-index: 1;
+      text-shadow: 0 0 30px #789bff;
+    }
+
+    .project-type { color: var(--cyan); font: 10px var(--mono); letter-spacing: 1.5px; }
+
+    .project-info h3 { font-size: 23px; letter-spacing: -.7px; margin: 12px 0; }
+
+    .project-info p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 23px; }
+
     .tag {
-      display: inline-block; border: 1px solid #34466d;
-      color: #9db7ff; border-radius: 30px;
-      padding: 6px 14px; font-size: 13px;
-      margin-bottom: 24px;
+      border: 1px solid var(--line);
+      padding: 5px 9px;
+      color: #b9c4d8;
+      font: 10px var(--mono);
     }
-    h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.12; }
-    h1 span { color: #8daaff; }
-    .intro {
-      max-width: 690px; color: #aebbd2;
-      font-size: 18px; margin: 24px 0 30px;
+
+    .project-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    .project-links a {
+      color: #a8bdff;
+      font-size: 12px;
+      font-weight: 700;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
-    .btn {
-      padding: 12px 21px; border-radius: 8px;
-      background: #7898ff; color: #071020;
-      font-weight: 700; display: inline-block;
+
+    .project-links a:hover { color: white; }
+
+    /* Approach */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
     }
-    .btn.secondary {
-      background: transparent; color: #dce5ff;
-      border: 1px solid #44516d;
+
+    .approach-item { border-top: 1px solid var(--line); padding-top: 22px; }
+    .approach-item .number { color: var(--cyan); font: 12px var(--mono); }
+    .approach-item h3 { font-size: 16px; margin: 15px 0 9px; }
+    .approach-item p { color: var(--muted); font-size: 12px; }
+
+    /* Platforms */
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
     }
-    section { padding: 65px 0; border-top: 1px solid #202a40; }
-    .eyebrow { color: #8daaff; font-size: 13px; text-transform: uppercase; letter-spacing: 2px; }
-    h2 { font-size: 31px; margin: 8px 0 18px; }
-    .muted { color: #aebbd2; max-width: 750px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 18px; margin-top: 28px;
+
+    .platform {
+      padding: 23px 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-align: center;
+      transition: .2s;
     }
-    .card {
-      background: #111a2b; border: 1px solid #263653;
-      border-radius: 13px; padding: 25px;
+
+    .platform:hover { border-color: var(--blue); transform: translateY(-3px); }
+    .platform strong { display: block; font-size: 13px; }
+    .platform span { color: var(--muted); font-size: 10px; }
+
+    /* Contact */
+    .contact-panel {
+      padding: 65px 35px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(83,119,255,.22), transparent 65%),
+        #101726;
+      border: 1px solid var(--line);
     }
-    .card h3 { font-size: 20px; margin-bottom: 9px; }
-    .card p { color: #aebbd2; font-size: 14px; }
-    .card a { display: inline-block; margin-top: 18px; color: #9db7ff; font-weight: 700; }
-    .skills { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
-    .skill {
-      padding: 9px 15px; border: 1px solid #34466d;
-      background: #111a2b; border-radius: 7px;
-      color: #cbd7f3; font-size: 14px;
-    }
+
+    .contact-panel h2 { margin: 14px auto; max-width: 650px; }
+    .contact-panel p { color: var(--muted); font-size: 13px; margin: 15px auto 27px; }
+
     footer {
-      padding: 30px 0; color: #8794ae;
-      text-align: center; font-size: 13px;
+      padding: 27px 0;
+      border-top: 1px solid var(--line);
+      color: #778399;
+      font-size: 11px;
     }
-    @media(max-width: 650px) {
-      nav { align-items: flex-start; gap: 12px; flex-direction: column; }
-      nav a { margin: 0 14px 0 0; }
-      .hero { padding: 75px 0; }
-      .grid { grid-template-columns: 1fr; }
+
+    .footer-content { display: flex; justify-content: space-between; gap: 15px; }
+
+    /* Responsive */
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding: 75px 0; gap: 20px; }
+      .visual { min-height: 330px; }
+      .about-grid, .project { grid-template-columns: 1fr; gap: 25px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .platforms { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { display: block; }
+      .section-intro { margin-top: 15px; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: 90%; }
+      nav { height: 68px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: 10px; }
+      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
+      h1 { letter-spacing: -2.5px; }
+      section { padding: 75px 0; }
+      .skills-grid, .approach-grid { grid-template-columns: 1fr; }
+      .project { padding: 20px; }
+      .project-visual { min-height: 180px; }
+      .contact-panel { padding: 45px 20px; }
+      .footer-content { flex-direction: column; }
+      .orbit.three { width: 310px; height: 310px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <nav>
-      <a class="logo" href="#">SHRIRAM.</a>
-      <div>
+      <a class="brand" href="#home">SHRIRAM<span>.</span></a>
+      <div class="nav-links">
         <a href="#about">About</a>
-        <a href="#skills">Skills</a>
+        <a href="#capabilities">Capabilities</a>
         <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a class="nav-contact" href="#contact">Let's connect ↗</a>
       </div>
     </nav>
 
-    <header class="hero">
-      <div class="tag">AI ENGINEERING · AGENTIC AI · BACKEND</div>
-      <h1>Building intelligent<br><span>systems that matter.</span></h1>
-      <p class="intro">
-        Hi, I'm Shriram Dharmadhikari. I'm an aspiring AI Engineer
-        focused on building practical AI applications, intelligent
-        agents, retrieval systems and backend solutions.
-      </p>
-      <div class="actions">
-        <a class="btn" href="#projects">Explore My Projects</a>
-        <a class="btn secondary" href="https://github.com/shriram-dharmadhikari" target="_blank">GitHub Profile ↗</a>
-      </div>
-    </header>
+    <main>
+      <section class="hero" id="home" style="border:0">
+        <div>
+          <div class="availability">
+            <span class="dot"></span>
+            Building intelligent systems
+          </div>
 
-    <section id="about">
-      <div class="eyebrow">Introduction</div>
-      <h2>About Me</h2>
-      <p class="muted">
-        I hold a Bachelor's degree in Mechanical Engineering and am
-        developing my expertise in software engineering and artificial
-        intelligence. My interests include Agentic AI, enterprise RAG,
-        backend development, cloud technologies and building solutions
-        for real-world problems.
-      </p>
-    </section>
+          <div class="mono">AI ENGINEERING · AGENTIC SYSTEMS</div>
 
-    <section id="skills">
-      <div class="eyebrow">Technical Toolkit</div>
-      <h2>Areas of Focus</h2>
-      <p class="muted">Technologies and engineering areas I'm working with and developing.</p>
-      <div class="skills">
-        <span class="skill">Python</span>
-        <span class="skill">Java</span>
-        <span class="skill">Generative AI</span>
-        <span class="skill">Agentic AI</span>
-        <span class="skill">RAG Systems</span>
-        <span class="skill">Hugging Face</span>
-        <span class="skill">FAISS</span>
-        <span class="skill">React</span>
-        <span class="skill">Spring Boot</span>
-        <span class="skill">MySQL</span>
-        <span class="skill">Git & GitHub</span>
-        <span class="skill">Cloud Fundamentals</span>
-      </div>
-    </section>
+          <h1>
+            Engineering<br>
+            <span class="gradient-text">Intelligence.</span>
+          </h1>
 
-    <section id="projects">
-      <div class="eyebrow">Selected Work</div>
-      <h2>Featured Projects</h2>
-      <p class="muted">A selection of AI applications I'm building and experimenting with.</p>
-
-      <div class="grid">
-        <article class="card">
-          <h3>Customer Support AI Agent</h3>
-          <p>
-            An AI-powered support assistant that uses a knowledge base
-            and semantic retrieval to help answer customer questions.
+          <p class="hero-description">
+            I'm Shriram Dharmadhikari — focused on AI engineering,
+            agentic AI and forward deployed engineering. I build
+            practical AI applications that connect intelligent models
+            with real-world problems.
           </p>
-          <a href="https://github.com/shriram-dharmadhikari/customer-support-ai-agent" target="_blank">View Source Code ↗</a>
-          <br>
-          <a href="https://huggingface.co/spaces/shriram-ai/customer-support-agent" target="_blank">Explore AI Demo ↗</a>
-        </article>
 
-        <article class="card">
-          <h3>Enterprise RAG Agent</h3>
-          <p>
-            A document question-answering application that combines
-            document retrieval, embeddings and language generation
-            to answer questions using uploaded information.
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore my work ↗</a>
+            <a class="button button-secondary" href="https://github.com/shriram-dharmadhikari" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Abstract animated AI-inspired orbital artwork">
+          <div class="orbit three"></div>
+          <div class="orbit"></div>
+          <div class="orbit two"></div>
+          <div class="core"><span>SD.</span></div>
+          <div class="visual-label">HUMAN IDEAS × INTELLIGENT SYSTEMS</div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-heading">
+          <div>
+            <div class="mono">01 / ABOUT</div>
+            <h2>Curiosity into<br><span class="gradient-text">working systems.</span></h2>
+          </div>
+          <p class="section-intro">
+            An engineering mindset, a growing foundation in software,
+            and a focus on applying AI to meaningful problems.
           </p>
-          <a href="https://github.com/shriram-dharmadhikari/enterprise-rag-agent" target="_blank">View Source Code ↗</a>
-          <br>
-          <a href="https://huggingface.co/spaces/shriram-ai/Enterprise-Rag-Agent" target="_blank">Explore AI Demo ↗</a>
-        </article>
-      </div>
-    </section>
+        </div>
 
-    <section id="contact">
-      <div class="eyebrow">Get in Touch</div>
-      <h2>Let's Connect</h2>
-      <p class="muted">
-        Interested in AI engineering, intelligent applications,
-        software development and opportunities to solve meaningful problems.
-      </p>
-      <div class="actions" style="margin-top:24px">
-        <a class="btn" href="https://github.com/shriram-dharmadhikari" target="_blank">GitHub ↗</a>
-        <a class="btn secondary" href="https://huggingface.co/shriram-ai" target="_blank">Hugging Face ↗</a>
-      </div>
-    </section>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              My journey began with a degree in <strong>Mechanical Engineering</strong>,
+              where I developed an interest in analytical thinking,
+              problem-solving and engineering design.
+            </p>
+            <p>
+              Today, I'm building my path in <strong>AI and software engineering</strong>,
+              exploring how language models, retrieval systems and autonomous
+              workflows can become useful applications.
+            </p>
+            <p>
+              I enjoy learning by building — turning concepts into prototypes,
+              testing ideas and improving systems through hands-on work.
+            </p>
+          </div>
+
+          <div class="focus-panel">
+            <h3>Current engineering focus</h3>
+            <div class="focus-item"><span class="focus-number">01</span><span>Agentic AI & intelligent workflows</span></div>
+            <div class="focus-item"><span class="focus-number">02</span><span>Retrieval-Augmented Generation</span></div>
+            <div class="focus-item"><span class="focus-number">03</span><span>Backend & AI application development</span></div>
+            <div class="focus-item"><span class="focus-number">04</span><span>Forward Deployed Engineering</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="capabilities">
+        <div class="section-heading">
+          <div>
+            <div class="mono">02 / CAPABILITIES</div>
+            <h2>Areas I'm<br><span class="gradient-text">working with.</span></h2>
+          </div>
+          <p class="section-intro">
+            A practical and evolving toolkit for developing AI-powered applications.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="symbol">⌘</div>
+            <h3>Generative AI</h3>
+            <p>LLM applications, prompt design, model integration and experimentation.</p>
+          </div>
+          <div class="skill-card">
+            <div class="symbol">◈</div>
+            <h3>Agentic AI</h3>
+            <p>AI agents, tool-use concepts, workflow orchestration and task automation.</p>
+          </div>
+          <div class="skill-card">
+            <div class="symbol">⌕</div>
+            <h3>RAG & Search</h3>
+            <p>Embeddings, semantic retrieval, vector search and document-grounded responses.</p>
+          </div>
+          <div class="skill-card">
+            <div class="symbol">⟨/⟩</div>
+            <h3>Programming</h3>
+            <p>Python, Java, SQL and the foundations of application development.</p>
+          </div>
+          <div class="skill-card">
+            <div class="symbol">▧</div>
+            <h3>Application Development</h3>
+            <p>Gradio, APIs, web application concepts and interactive AI prototypes.</p>
+          </div>
+          <div class="skill-card">
+            <div class="symbol">⌁</div>
+            <h3>Engineering Mindset</h3>
+            <p>Problem analysis, iterative development, debugging and practical experimentation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-heading">
+          <div>
+            <div class="mono">03 / SELECTED WORK</div>
+            <h2>Ideas made<br><span class="gradient-text">interactive.</span></h2>
+          </div>
+          <p class="section-intro">
+            Personal AI projects exploring practical applications of
+            language models, retrieval and intelligent assistance.
+          </p>
+        </div>
+
+        <div class="project-list">
+          <article class="project">
+            <div class="project-visual"><span>01</span></div>
+            <div class="project-info">
+              <div class="project-type">AI APPLICATION · CUSTOMER SUPPORT</div>
+              <h3>Customer Support AI Agent</h3>
+              <p>
+                An interactive support assistant that uses a knowledge base
+                and semantic retrieval to help answer customer questions.
+                Built as a hands-on exploration of AI-powered support workflows.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Gradio</span>
+                <span class="tag">Sentence Transformers</span>
+                <span class="tag">FAISS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/shriram-dharmadhikari/customer-support-ai-agent" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+                <a href="https://huggingface.co/spaces/shriram-ai/customer-support-agent" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-visual"><span>02</span></div>
+            <div class="project-info">
+              <div class="project-type">GENERATIVE AI · DOCUMENT INTELLIGENCE</div>
+              <h3>Enterprise RAG Agent</h3>
+              <p>
+                A document-question-answering prototype that explores how
+                uploaded information can be retrieved and used to generate
+                context-aware responses.
+              </p>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">RAG</span>
+                <span class="tag">FAISS</span>
+                <span class="tag">FLAN-T5</span>
+                <span class="tag">Gradio</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/shriram-dharmadhikari/enterprise-rag-agent" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+                <a href="https://huggingface.co/spaces/shriram-ai/Enterprise-Rag-Agent" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="approach">
+        <div class="section-heading">
+          <div>
+            <div class="mono">04 / MY APPROACH</div>
+            <h2>How I approach<br><span class="gradient-text">engineering.</span></h2>
+          </div>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-item">
+            <div class="number">01 — UNDERSTAND</div>
+            <h3>Start with the problem</h3>
+            <p>Understand the user, the context and the actual need before choosing a technology.</p>
+          </div>
+          <div class="approach-item">
+            <div class="number">02 — BUILD</div>
+            <h3>Turn ideas into prototypes</h3>
+            <p>Experiment with practical tools and build a working solution in small iterations.</p>
+          </div>
+          <div class="approach-item">
+            <div class="number">03 — IMPROVE</div>
+            <h3>Test and refine</h3>
+            <p>Evaluate results, identify limitations and keep improving the implementation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="platforms">
+        <div class="section-heading">
+          <div>
+            <div class="mono">05 / FIND MY WORK</div>
+            <h2>Across the<br><span class="gradient-text">ecosystem.</span></h2>
+          </div>
+        </div>
+
+        <div class="platforms">
+          <a class="platform" href="https://github.com/shriram-dharmadhikari" target="_blank" rel="noopener noreferrer">
+            <strong>GitHub ↗</strong><span>Code & repositories</span>
+          </a>
+          <a class="platform" href="https://huggingface.co/shriram-ai" target="_blank" rel="noopener noreferrer">
+            <strong>Hugging Face ↗</strong><span>AI demos & models</span>
+          </a>
+          <a class="platform" href="https://shriram-ai-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <strong>Vercel ↗</strong><span>Portfolio deployment</span>
+          </a>
+          <a class="platform" href="https://devpost.com/" target="_blank" rel="noopener noreferrer">
+            <strong>Devpost ↗</strong><span>Innovation community</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact-panel">
+          <div class="mono">HAVE A PROJECT OR OPPORTUNITY?</div>
+          <h2>Let's build something <span class="gradient-text">meaningful.</span></h2>
+          <p>
+            Interested in AI engineering, intelligent applications
+            and opportunities to solve real-world problems.
+          </p>
+          <a class="button button-primary" href="https://github.com/shriram-dharmadhikari" target="_blank" rel="noopener noreferrer">Connect on GitHub ↗</a>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      © 2026 Shriram Dharmadhikari · Built with curiosity and code.
+      <div class="footer-content">
+        <span>© 2026 Shriram Dharmadhikari</span>
+        <span>Designed with curiosity. Built with intent.</span>
+      </div>
     </footer>
   </div>
 </body>

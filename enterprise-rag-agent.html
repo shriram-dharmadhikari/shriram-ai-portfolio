@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Enterprise RAG Agent — a document question-answering prototype by Shriram Dharmadhikari.">
+  <title>Enterprise RAG Agent | Shriram Dharmadhikari</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080b14;
+      --surface: #111827;
+      --text: #f1f4fb;
+      --muted: #929caf;
+      --blue: #8ba8ff;
+      --cyan: #75e0e5;
+      --line: rgba(255,255,255,.1);
+      --font: "Manrope", sans-serif;
+      --mono: "DM Mono", monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(ellipse at 85% 5%, #25376a35, transparent 35%), var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1060px, 88%); margin: auto; }
+    .mono {
+      font: 11px var(--mono);
+      letter-spacing: 2px;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 800; font-size: 16px; }
+    .brand span { color: var(--blue); }
+    .back { color: var(--muted); font-size: 12px; }
+    .back:hover { color: white; }
+
+    .hero { padding: 100px 0 85px; }
+    .eyebrow { margin-bottom: 22px; }
+    h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.12;
+      letter-spacing: -3px;
+      max-width: 850px;
+      margin: 15px 0 25px;
+    }
+    .gradient {
+      background: linear-gradient(100deg, #91aaff, #7ce0e3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 700px;
+      line-height: 1.9;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      padding: 12px 19px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      transition: .2s;
+    }
+    .primary {
+      background: linear-gradient(100deg, #a0b5ff, #82e1e5);
+      color: #080b14;
+    }
+    .secondary { border: 1px solid var(--line); }
+    .button:hover { transform: translateY(-3px); }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: #101725;
+      margin-top: 55px;
+    }
+    .meta-item { padding: 20px 23px; border-right: 1px solid var(--line); }
+    .meta-item:last-child { border: 0; }
+    .meta-label { color: var(--muted); font: 10px var(--mono); text-transform: uppercase; }
+    .meta-value { font-size: 13px; margin-top: 7px; }
+
+    section { padding: 75px 0; border-top: 1px solid var(--line); }
+    .section-label { margin-bottom: 12px; }
+    h2 { font-size: clamp(27px, 4vw, 38px); letter-spacing: -1.5px; line-height: 1.25; }
+    .section-intro { color: var(--muted); font-size: 13px; max-width: 690px; margin-top: 15px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; margin-top: 35px; }
+    .panel {
+      padding: 28px;
+      background: linear-gradient(145deg, #141e30, #0d1421);
+      border: 1px solid var(--line);
+    }
+    .panel h3 { font-size: 16px; margin-bottom: 12px; }
+    .panel p, .panel li { color: var(--muted); font-size: 13px; }
+    .panel ul { padding-left: 18px; }
+    .panel li { margin: 8px 0; }
+
+    .architecture {
+      margin-top: 35px;
+      padding: 30px;
+      background: #0d1421;
+      border: 1px solid var(--line);
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .step {
+      min-height: 145px;
+      padding: 18px 14px;
+      background: #151f32;
+      border: 1px solid #35466a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .step .num { color: var(--cyan); font: 11px var(--mono); }
+    .step strong { font-size: 13px; margin: 9px 0 5px; }
+    .step small { font-size: 10px; color: var(--muted); }
+    .flow-note { color: var(--muted); font-size: 11px; margin-top: 20px; text-align: center; }
+
+    .tech-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+    .tag {
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      background: #111827;
+      color: #c6d1e6;
+      font: 11px var(--mono);
+    }
+
+    .note {
+      padding: 22px 25px;
+      border-left: 2px solid var(--cyan);
+      background: #111b2a;
+      margin-top: 28px;
+    }
+    .note p { color: var(--muted); font-size: 12px; margin-top: 7px; }
+
+    .closing {
+      padding: 55px 30px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 120%, #536fff35, transparent 70%), #111827;
+      border: 1px solid var(--line);
+    }
+    .closing h2 { margin: 12px auto; }
+    .closing p { color: var(--muted); font-size: 13px; margin: 12px auto 22px; }
+
+    footer {
+      padding: 25px 0;
+      color: #778399;
+      font-size: 11px;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; }
+
+    @media(max-width: 700px) {
+      .hero { padding: 75px 0 60px; }
+      .two-col { grid-template-columns: 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .meta { grid-template-columns: 1fr; }
+      .meta-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .meta-item:last-child { border-bottom: 0; }
+      h1 { letter-spacing: -2px; }
+    }
+    @media(max-width: 420px) {
+      .flow { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="index.html">SHRIRAM<span>.</span></a>
+      <a class="back" href="index.html">← Back to portfolio</a>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <div class="eyebrow mono">PROJECT 02 / GENERATIVE AI</div>
+        <h1>Enterprise<br><span class="gradient">RAG Agent.</span></h1>
+        <p class="lead">
+          A document question-answering prototype that combines semantic
+          retrieval and a language model to explore how users can interact
+          with information contained in uploaded documents.
+        </p>
+
+        <div class="actions">
+          <a class="button primary" href="https://huggingface.co/spaces/shriram-ai/Enterprise-Rag-Agent" target="_blank" rel="noopener noreferrer">Try Live Demo ↗</a>
+          <a class="button secondary" href="https://github.com/shriram-dharmadhikari/enterprise-rag-agent" target="_blank" rel="noopener noreferrer">View Source Code ↗</a>
+        </div>
+
+        <div class="meta">
+          <div class="meta-item">
+            <div class="meta-label">Project type</div>
+            <div class="meta-value">Document Intelligence Prototype</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Core approach</div>
+            <div class="meta-value">Retrieval-Augmented Generation</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Interface</div>
+            <div class="meta-value">Document Upload + Gradio</div>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <div class="section-label mono">01 / THE PROBLEM</div>
+        <h2>Finding answers inside<br><span class="gradient">documents.</span></h2>
+        <p class="section-intro">
+          Important information is often stored in lengthy documents,
+          policies and reference material. Manually searching these files
+          can make it difficult to find a specific answer quickly.
+        </p>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>The challenge</h3>
+            <p>
+              Explore a way for users to ask natural-language questions
+              about uploaded documents instead of manually scanning
+              every page for relevant information.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>The project approach</h3>
+            <p>
+              Create a prototype that processes document content,
+              retrieves relevant text segments and uses a language
+              model to generate a response grounded in retrieved context.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label mono">02 / RAG ARCHITECTURE</div>
+        <h2>From documents to<br><span class="gradient">context-aware answers.</span></h2>
+        <p class="section-intro">
+          The following diagram represents the main stages of the
+          document retrieval and answer-generation workflow.
+        </p>
+
+        <div class="architecture">
+          <div class="flow">
+            <div class="step">
+              <span class="num">STEP 01</span>
+              <strong>Document Upload</strong>
+              <small>User provides a supported document.</small>
+            </div>
+            <div class="step">
+              <span class="num">STEP 02</span>
+              <strong>Text Processing</strong>
+              <small>Content is prepared and divided into segments.</small>
+            </div>
+            <div class="step">
+              <span class="num">STEP 03</span>
+              <strong>Semantic Retrieval</strong>
+              <small>Relevant segments are retrieved using embeddings and FAISS.</small>
+            </div>
+            <div class="step">
+              <span class="num">STEP 04</span>
+              <strong>Answer Generation</strong>
+              <small>Retrieved context is used by the language model.</small>
+            </div>
+          </div>
+          <p class="flow-note">
+            Conceptual RAG workflow — details reflect the intended processing stages.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label mono">03 / TECHNOLOGY STACK</div>
+        <h2>The components behind<br><span class="gradient">the system.</span></h2>
+        <p class="section-intro">
+          The prototype explores embedding-based retrieval, vector
+          similarity search and language-model-based answer generation.
+        </p>
+        <div class="tech-grid">
+          <span class="tag">Python</span>
+          <span class="tag">Gradio</span>
+          <span class="tag">Sentence Transformers</span>
+          <span class="tag">all-MiniLM-L6-v2</span>
+          <span class="tag">FAISS</span>
+          <span class="tag">Google FLAN-T5</span>
+          <span class="tag">RAG</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-label mono">04 / ENGINEERING EXPLORATION</div>
+        <h2>What I explored<br><span class="gradient">while building it.</span></h2>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Core concepts</h3>
+            <ul>
+              <li>Preparing document text for retrieval.</li>
+              <li>Understanding text embeddings and semantic similarity.</li>
+              <li>Using FAISS for vector-based search.</li>
+              <li>Passing retrieved context to a language model.</li>
+              <li>Connecting the pipeline to an interactive interface.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Potential improvements</h3>
+            <ul>
+              <li>Improve document parsing and chunking.</li>
+              <li>Evaluate retrieval quality with test questions.</li>
+              <li>Improve source references in generated answers.</li>
+              <li>Handle unsupported questions more reliably.</li>
+              <li>Test performance with larger document collections.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Project scope</strong>
+          <p>
+            This is a personal RAG learning prototype, not a production
+            enterprise knowledge platform. Response quality depends on
+            document extraction, retrieval relevance and language-model behavior.
+            Do not upload confidential documents to this public demo.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <div class="closing">
+          <div class="mono">EXPLORE THE IMPLEMENTATION</div>
+          <h2>Explore document <span class="gradient">intelligence.</span></h2>
+          <p>Try the interactive application or inspect its implementation.</p>
+          <div class="actions" style="justify-content:center">
+            <a class="button primary" href="https://huggingface.co/spaces/shriram-ai/Enterprise-Rag-Agent" target="_blank" rel="noopener noreferrer">Open Live Demo ↗</a>
+            <a class="button secondary" href="https://github.com/shriram-dharmadhikari/enterprise-rag-agent" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>© 2026 Shriram Dharmadhikari</span>
+        <a href="index.html">Return to main portfolio ↑</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
